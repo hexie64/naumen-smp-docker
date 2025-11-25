@@ -1,0 +1,61 @@
+# Для тестов и разработки
+
+services:
+  naumen:
+    container_name: naumen
+    build:
+      context: .
+      dockerfile: Dockerfile
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.naumen.entrypoints=web"
+      - "traefik.http.routers.naumen.rule=Host(`naumen.local`)"
+      - "traefik.http.routers.naumen.service=naumen"
+      - "traefik.http.routers.naumen.middlewares=error-pages"
+      - "traefik.http.services.naumen.loadbalancer.server.port=8080"
+    networks:
+      - local
+      - proxy
+    image: naumen:latest
+    restart: unless-stopped
+    volumes:
+      - ./storage/conf:/opt/naumen/nausd4/conf
+      - ./storage/data:/opt/naumen/nausd4/data
+      - ./storage/logs:/opt/naumen/nausd4/logs
+
+  error-pages:
+    image: nginx:alpine
+    container_name: error
+    networks:
+      - proxy
+    volumes:
+      - ./maintenance/:/usr/share/nginx/html/
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.error-pages.entrypoints=web"
+      - "traefik.http.routers.error-pages.priority=1"
+      - "traefik.http.routers.error-pages.rule=HostRegexp(`{host:.+}`)" 
+      - "traefik.http.services.error-pages.loadbalancer.server.port=80"
+      - "traefik.http.middlewares.error-pages.errors.status=500-599" 
+      - "traefik.http.middlewares.error-pages.errors.service=error-pages" 
+      - "traefik.http.middlewares.error-pages.errors.query=/50x.html"
+
+  postgres:
+    container_name: postgres
+    image: postgres:17
+    networks:
+      - local
+    environment:
+      POSTGRES_USER: nausd4
+      POSTGRES_PASSWORD: nausd4
+      POSTGRES_DB: nausd4
+    volumes:
+      - db-data:/var/lib/postgresql/data
+  
+volumes:
+  db-data:
+
+networks:
+  local:
+  proxy:
+    external: true

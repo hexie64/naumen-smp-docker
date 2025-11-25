@@ -1,0 +1,22 @@
+services:
+  traefik:
+    image: traefik:latest
+    container_name: traefik
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8181:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /traefik/letsencrypt:/letsencrypt
+      - ./traefik.toml:/etc/traefik/traefik.toml
+    networks:
+      - proxy
+
+volumes:
+  traefik:
+
+networks:
+  proxy:
+    external: true

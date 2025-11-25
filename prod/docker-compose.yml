@@ -1,0 +1,51 @@
+services:
+  naumen:
+    image: 967bb329-nimble-stork.registry.twcstorage.ru/naumen/naumen:latest
+    container_name: naumen
+    restart: unless-stopped
+    volumes:
+      - ./conf/:/opt/naumen/nausd4/conf/
+      - ./data/:/opt/naumen/nausd4/data/
+      - ./logs/:/opt/naumen/nausd4/logs/
+    networks:
+      - proxy
+      - local
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.naumen.entrypoints=websecure"
+      - "traefik.http.routers.naumen.rule=Host(`naumen.satskoweb.com`)"
+      - "traefik.http.routers.naumen.service=naumen"
+      - "traefik.http.routers.naumen.tls.certresolver=le"
+      - "traefik.http.services.naumen.loadbalancer.server.port=8080"
+      - "com.centurylinklabs.watchtower.enable=true"
+
+
+  postgres:
+    image: postgres:17
+    container_name: postgres
+    environment:
+      POSTGRES_USER: nausd4
+      POSTGRES_PASSWORD: nausd4
+      POSTGRES_DB: nausd4
+    networks:
+      - local
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  watchtower:
+    image: containrrr/watchtower
+    container_name: watchtower
+    networks:
+      - local
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /root/.docker/config.json:/config.json
+    command: --interval 30
+
+volumes:
+  db-data:
+
+networks:
+  local:
+  proxy:
+    external: true

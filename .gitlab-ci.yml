@@ -1,0 +1,22 @@
+image: docker:dind
+
+stages:
+  - build
+
+build:
+  image: docker:28.5.1-cli
+  stage: build
+  services:
+    - docker:28.5.1-dind
+  command: ["--tls=false"]
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_DRIVER: overlay2
+    DOCKER_TLS_CERTDIR: ""
+    DOCKER_CACHE_DIR: /cache
+  before_script:
+    - echo $REGISTRY_PASSWORD | docker login --username $REGISTRY_USERNAME --password-stdin $REGISTRY_URL
+  script:
+    - docker build -t "naumen:latest" .
+    - docker tag naumen:latest $REGISTRY_URL/naumen/naumen:latest
+    - docker push "$REGISTRY_URL/naumen/naumen:latest"

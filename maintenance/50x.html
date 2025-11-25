@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maintenance</title>
+     <meta http-equiv="refresh" content="5; URL=/">
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 96vh;
+        font-family: "Arial", sans-serif;
+        background: #fcfcff;
+        color: #8db0fc;
+      }
+
+      img {
+        opacity: 0;
+        -webkit-transition: opacity 200ms ease-in-out;
+        -moz-transition: opacity 200ms ease-in-out;
+        -ms-transition: opacity 200ms ease-in-out;
+        -o-transition: opacity 200ms ease-in-out;
+        transition: opacity 200ms ease-in-out;
+      }
+
+      h1 {
+        -webkit-animation: fadeInFromNone 500ms ease-out;
+        -moz-animation: fadeInFromNone 500ms ease-out;
+        -o-animation: fadeInFromNone 500ms ease-out;
+        animation: fadeInFromNone 500ms ease-out;
+      }
+
+      @-webkit-keyframes fadeInFromNone {
+        0% {
+          display: none;
+          opacity: 0;
+        }
+
+        1% {
+          display: block;
+          opacity: 0;
+        }
+
+        100% {
+          display: block;
+          opacity: 1;
+        }
+      }
+
+      @-moz-keyframes fadeInFromNone {
+        0% {
+          display: none;
+          opacity: 0;
+        }
+
+        1% {
+          display: block;
+          opacity: 0;
+        }
+
+        100% {
+          display: block;
+          opacity: 1;
+        }
+      }
+
+      @-o-keyframes fadeInFromNone {
+        0% {
+          display: none;
+          opacity: 0;
+        }
+
+        1% {
+          display: block;
+          opacity: 0;
+        }
+
+        100% {
+          display: block;
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeInFromNone {
+        0% {
+          display: none;
+          opacity: 0;
+        }
+
+        1% {
+          display: block;
+          opacity: 0;
+        }
+
+        100% {
+          display: block;
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="opacity">Обновление системы</h1>
+    <picture>
+      <source type="image/webp" />
+      <img
+        class="visible"
+        src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExbHhwdGF6cDZmem9wY2VlYmNoZTQwMHhtaTJyY2lucDlqajhoMXI2eiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l3RWNyepj9BXrTrT8D/giphy.gif"
+        style="background: unset"
+        onload="this.style.opacity=1"
+        width="587px"
+        height="313px"
+        alt="nobiiru giphyupload GIF"
+    /></picture>
+  </body>
+</html>
